@@ -1,0 +1,9 @@
+{
+  "name": "les-incroyables-diners",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site statique — Les Incroyables Dîners",
+  "scripts": {
+    "build": "echo 'Site statique : aucune étape de build nécessaire' && exit 0"
+  }
+}
