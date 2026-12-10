@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Nos Séjours — Dog Lovers Collection — Les Incroyables Dîners</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ── Packages layout ── */
+    .section-packages {
+      background: var(--beige);
+      padding: 80px 48px 120px;
+    }
+
+    .pkg-intro {
+      max-width: 680px;
+      margin: 0 auto 80px;
+      text-align: center;
+    }
+    .pkg-intro p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--truffe);
+      opacity: 0.85;
+    }
+    .pkg-intro .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--marine);
+      color: var(--beige);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .pkg-intro .location-pill svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ── Package card ── */
+    .pkg-card {
+      max-width: 1060px;
+      margin: 0 auto 72px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .pkg-card:last-of-type { margin-bottom: 0; }
+
+    .pkg-visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 480px;
+    }
+    .pkg-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .pkg-card:hover .pkg-visual img { transform: scale(1.04); }
+
+    .pkg-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(48,66,84,0.12), rgba(48,66,84,0.45));
+      pointer-events: none;
+    }
+
+    .pkg-badge {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      background: var(--dore);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+    }
+
+    .pkg-body {
+      padding: 52px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pkg-meta {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ardoise);
+      margin-bottom: 14px;
+    }
+
+    .pkg-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 2.6vw, 38px);
+      font-weight: 600;
+      color: var(--marine);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .pkg-tagline {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-style: italic;
+      color: var(--dore);
+      margin-bottom: 24px;
+    }
+
+    .pkg-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--truffe);
+      opacity: 0.82;
+      margin-bottom: 32px;
+    }
+
+    /* Activities list */
+    .pkg-highlights {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+    }
+    .pkg-highlights li {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--marine);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .pkg-highlights li::before {
+      content: '';
+      display: block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--dore);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Included note */
+    .pkg-included {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--ardoise);
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-bottom: 32px;
+    }
+    .pkg-included span.pkg-included-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: var(--marine);
+    }
+
+    /* Price + CTA */
+    .pkg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .pkg-price-from {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ardoise);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .pkg-price {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--marine);
+      line-height: 1;
+    }
+    .pkg-price sup {
+      font-size: 16px;
+      font-weight: 400;
+      vertical-align: super;
+      margin-right: 2px;
+    }
+    .pkg-price-note {
+      font-size: 11px;
+      color: var(--truffe);
+      opacity: 0.65;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Alternate card: image right */
+    .pkg-card.reverse { direction: rtl; }
+    .pkg-card.reverse > * { direction: ltr; }
+
+    /* ── Included-in-all banner ── */
+    .pkg-allincluded {
+      max-width: 1060px;
+      margin: 72px auto 0;
+      background: var(--marine);
+      padding: 48px 56px;
+    }
+    .pkg-allincluded .section-label { color: var(--dore); display: block; margin-bottom: 14px; }
+    .pkg-allincluded h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--beige);
+      margin-bottom: 24px;
+    }
+    .pkg-allincluded ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .pkg-allincluded li {
+      font-size: 14px;
+      color: rgba(255,244,225,0.80);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+    .pkg-allincluded li::before {
+      content: '';
+      display: block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--dore);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ── Flip card ── */
+    .pkg-flip-wrapper {
+      max-width: 1060px;
+      margin: 0 auto 72px;
+      perspective: 1800px;
+    }
+    .pkg-flip-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .pkg-flip-inner.is-flipped { transform: rotateY(180deg); }
+
+    .pkg-flip-front {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      background: #fff;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .pkg-flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--beige);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Back header */
+    .pkg-back-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: var(--marine);
+      flex-shrink: 0;
+    }
+    .pkg-back-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--beige);
+      letter-spacing: 0.03em;
+    }
+    .pkg-back-close {
+      background: none;
+      border: 1px solid rgba(255,244,225,0.3);
+      color: var(--beige);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 14px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .pkg-back-close:hover { border-color: var(--dore); color: var(--dore); }
+
+    /* 2×2 cottage grid */
+    .pkg-cottages-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      flex: 1;
+      gap: 1px;
+      background: var(--border);
+      min-height: 0;
+    }
+    .cottage-cell {
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Image placeholder (top 50%) */
+    .cottage-img-slot {
+      flex: 0 0 52%;
+      background: #EDE8DF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .cottage-img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cottage-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--ardoise);
+      opacity: 0.4;
+    }
+    .cottage-img-placeholder svg { width: 20px; height: 20px; }
+    .cottage-img-placeholder span {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Cottage info (bottom 50%) */
+    .cottage-info {
+      flex: 1;
+      padding: 12px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+    .cottage-name {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--marine);
+      margin-bottom: 3px;
+      line-height: 1.2;
+    }
+    .cottage-guests {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dore);
+      margin-bottom: 6px;
+    }
+    .cottage-desc {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--truffe);
+      opacity: 0.72;
+      flex: 1;
+    }
+    .cottage-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+    .cottage-price {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--marine);
+    }
+    .cottage-price-label {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ardoise);
+    }
+
+    /* "More details" secondary button */
+    .btn-details {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--marine);
+      color: var(--marine);
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 22px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .btn-details:hover { background: var(--marine); color: var(--beige); }
+    .pkg-footer-btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .pkg-flip-front.reverse { direction: rtl; }
+    .pkg-flip-front.reverse > * { direction: ltr; }
+    .cottage-price-eur {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      color: var(--ardoise);
+      display: block;
+      margin-top: 1px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Cottage carousel ── */
+    .cottage-carousel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .cottage-carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .cottage-carousel-slide {
+      flex: 0 0 100%;
+      height: 100%;
+    }
+    .cottage-carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cottage-carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(48,66,84,0.72);
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: background 0.2s;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .cottage-carousel-btn:hover { background: var(--dore); }
+    .cottage-carousel-btn svg { width: 12px; height: 12px; }
+    .cottage-carousel-btn.prev { left: 6px; }
+    .cottage-carousel-btn.next { right: 6px; }
+    .cottage-carousel-dots {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+      z-index: 2;
+    }
+    .cottage-carousel-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .cottage-carousel-dot.active {
+      background: #fff;
+      transform: scale(1.3);
+    }
+    .cottage-carousel-counter {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      background: rgba(48,66,84,0.65);
+      color: rgba(255,255,255,0.9);
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+      border-radius: 100px;
+      z-index: 2;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .pkg-card {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+      .pkg-card.reverse { direction: ltr; }
+      .pkg-visual { min-height: 320px; }
+      .pkg-body { padding: 36px 32px; }
+      .pkg-highlights { grid-template-columns: 1fr; }
+      .pkg-flip-front {
+        grid-template-columns: 1fr;
+      }
+      .pkg-cottages-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .cottage-img-slot { flex: 0 0 160px; }
+      .pkg-footer-btns { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 768px) {
+      .section-packages { padding: 60px 24px; }
+      .pkg-allincluded { padding: 36px 28px; }
+    }
+    @media (max-width: 480px) {
+      .pkg-body { padding: 28px 20px; }
+      .pkg-footer { flex-direction: column; align-items: flex-start; }
+      .pkg-allincluded { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav scrolled" id="mainNav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Les Incroyables Dîners</a>
+      <ul class="nav-links">
+        <li><a href="index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a></li>
+        <li><a href="equipe.html"><span class="lang-fr">L'Équipe</span><span class="lang-en">The Team</span></a></li>
+        <li><a href="programme.html">Programme</a></li>
+        <li><a href="packages.html" class="active"><span class="lang-fr">Nos Séjours</span><span class="lang-en">Our Packages</span></a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="inscription.html"><span class="lang-fr">Nous rejoindre</span><span class="lang-en">Join Us</span></a></li>
+      </ul>
+      <div class="lang-switch">
+        <a href="#" data-lang="fr">FR</a>
+        <span>|</span>
+        <a href="#" data-lang="en">EN</a>
+      </div>
+      <div class="nav-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container-narrow" style="text-align:center">
+      <span class="section-label">Dog Lovers Collection</span>
+      <h1><span class="lang-fr">Nos Séjours</span><span class="lang-en">Our Packages</span></h1>
+      <p class="lang-fr">Trois escapades dans la campagne anglaise, pensées pour vous et votre chien — chaque détail imaginé deux fois.</p>
+      <p class="lang-en">Three countryside retreats in England, designed for you and your dog — every detail thought through twice.</p>
+    </div>
+  </div>
+
+  <section class="section-packages">
+
+    <div class="pkg-intro fade-in">
+      <div class="location-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Rowley Farm Holidays · Worcestershire · England
+      </div>
+      <p class="lang-fr">Avec le <em>Dog Lovers Collection</em>, Les Incroyables Dîners étend son univers au voyage. Trois formules de séjour dans un domaine en pleine campagne anglaise, au cœur des Malvern Hills — des retraites où votre chien n'est pas simplement toléré, mais accueilli en invité d'honneur.</p>
+      <p class="lang-en">With the <em>Dog Lovers Collection</em>, Les Incroyables Dîners extends its world to travel. Three stays at an estate deep in the English countryside, in the heart of the Malvern Hills — retreats where your dog is not simply tolerated, but welcomed as a guest of honour.</p>
+    </div>
+
+    <!-- ── WEEKEND ESCAPE (flip card) ── -->
+    <div class="pkg-flip-wrapper fade-in">
+      <div class="pkg-flip-inner" id="weekendFlipInner">
+
+        <!-- FRONT FACE -->
+        <div class="pkg-flip-front">
+          <div class="pkg-visual">
+            <img src="assets/images/pkg-weekend.jpg" alt="Weekend Escape — Rowley Farm Holidays">
+            <div class="pkg-visual-overlay"></div>
+            <span class="pkg-badge"><span class="lang-fr">Escapade</span><span class="lang-en">Getaway</span></span>
+          </div>
+          <div class="pkg-body">
+            <div>
+              <p class="pkg-meta">
+                <span class="lang-fr">Vendredi → Dimanche · 3 jours / 2 nuits</span>
+                <span class="lang-en">Friday → Sunday · 3 days / 2 nights</span>
+              </p>
+              <h2 class="pkg-title">Weekend Escape</h2>
+              <p class="pkg-tagline">
+                <span class="lang-fr">Une pause à deux dans la campagne anglaise</span>
+                <span class="lang-en">A countryside break for two</span>
+              </p>
+              <p class="pkg-desc lang-fr">Une escapade sur mesure pour deux personnes et leur chien. Séjour en cottage privatif, balade en autonomie dans Holt Heath, dîner aux chandelles par un chef privé dans votre cottage — avec un plat spécialement préparé pour votre chien.</p>
+              <p class="pkg-desc lang-en">A tailor-made escape for two people and their dog. Private cottage stay, self-guided walk in Holt Heath, candlelit dinner by a private chef in your cottage — with a dish specially prepared for your dog.</p>
+              <ul class="pkg-highlights">
+                <li><span class="lang-fr">Séance photo avec FloTography</span><span class="lang-en">Photo shoot with FloTography</span></li>
+                <li><span class="lang-fr">Dîner d'accueil au Holt Fleet</span><span class="lang-en">Welcome dinner at The Holt Fleet</span></li>
+                <li><span class="lang-fr">Dîner chef privé en cottage</span><span class="lang-en">Private chef dinner in the cottage</span></li>
+                <li><span class="lang-fr">Plat gastronomique pour votre chien</span><span class="lang-en">Gourmet dish for your dog</span></li>
+                <li><span class="lang-fr">Balade autour de Holt Heath</span><span class="lang-en">Self-guided walk around Holt Heath</span></li>
+                <li><span class="lang-fr">Atelier canin avec le dresseur du club</span><span class="lang-en">Canine workshop with the club's trainer</span></li>
+                <li><span class="lang-fr">Nordic bath au coin du feu</span><span class="lang-en">Nordic bath by the fire</span></li>
+                <li><span class="lang-fr">Station de lavage pour chiens</span><span class="lang-en">Dog wash station</span></li>
+              </ul>
+            </div>
+            <div>
+              <div class="pkg-included">
+                <span class="pkg-included-label"><span class="lang-fr">Inclus dans le séjour</span><span class="lang-en">Included in the stay</span></span>
+                <span class="lang-fr">2 nuits en cottage privatif · panier de bienvenue · kit d'accueil chien (gamelles, friandises, serviettes, panier)</span>
+                <span class="lang-en">2 nights in a private cottage · welcome basket · dog welcome kit (bowls, treats, towels, dog bed)</span>
+              </div>
+              <div class="pkg-footer">
+                <div>
+                  <span class="pkg-price-from"><span class="lang-fr">À partir de</span><span class="lang-en">From</span></span>
+                  <div class="pkg-price"><sup>€</sup>1&nbsp;612</div>
+                  <span class="pkg-price-note"><span class="lang-fr">par cottage · 2 personnes + 1 chien</span><span class="lang-en">per cottage · 2 people + 1 dog</span></span>
+                </div>
+                <div class="pkg-footer-btns">
+                  <button class="btn-details" onclick="document.getElementById('weekendFlipInner').classList.add('is-flipped')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    <span class="lang-fr">Voir les cottages</span><span class="lang-en">More details about the offers</span>
+                  </button>
+                  <a href="inscription.html" class="btn btn-gold"><span class="lang-fr">Nous contacter</span><span class="lang-en">Get in touch</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK FACE — 4 cottages -->
+        <div class="pkg-flip-back">
+          <div class="pkg-back-header">
+            <span class="pkg-back-title">
+              <span class="lang-fr">Weekend Escape — Choisissez votre cottage</span>
+              <span class="lang-en">Weekend Escape — Choose your cottage</span>
+            </span>
+            <button class="pkg-back-close" onclick="document.getElementById('weekendFlipInner').classList.remove('is-flipped')">
+              ← <span class="lang-fr">Retour</span><span class="lang-en">Back</span>
+            </button>
+          </div>
+          <div class="pkg-cottages-grid">
+
+            <!-- The Hideaway Hut -->
+            <div class="cottage-cell">
+              <div class="cottage-img-slot">
+                <div class="cottage-carousel" id="hh-we">
+                  <div class="cottage-carousel-track" id="hh-we-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-1.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-2.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-3.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-4.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-5.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-6.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-7.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-8.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-9.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-10.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-11.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-12.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-13.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-14.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-15.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-16.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-17.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-18.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-19.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-20.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-21.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-22.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-23.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-24.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="hhWeSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="hhWeSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="hh-we-counter">1 / 24</span>
+                  <div class="cottage-carousel-dots" id="hh-we-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Hideaway Hut</p>
+                  <p class="cottage-guests"><span class="lang-fr">2 personnes · 1 chien</span><span class="lang-en">2 guests · 1 dog</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Refuge intime pour deux, baignoire nordique et jardin privatif clos.</span><span class="lang-en">Intimate hideaway for two, Nordic bath and private enclosed garden.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£1&nbsp;350</span><span class="cottage-price-eur">≈ €1&nbsp;552</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 2 nuits</span><span class="lang-en">pack · 2 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- The Old Dairy -->
+            <div class="cottage-cell">
+              <div class="cottage-img-slot">
+                <div class="cottage-carousel" id="od-we">
+                  <div class="cottage-carousel-track" id="od-we-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-1.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-2.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-3.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-4.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-5.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-6.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-7.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-8.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-9.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-10.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-11.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-12.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-13.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-14.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-15.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-16.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-17.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-18.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-19.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-20.webp" alt="The Old Dairy" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="odWeSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="odWeSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="od-we-counter">1 / 20</span>
+                  <div class="cottage-carousel-dots" id="od-we-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Old Dairy</p>
+                  <p class="cottage-guests"><span class="lang-fr">2 personnes · 1 chien</span><span class="lang-en">2 guests · 1 dog</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Ancienne laiterie rénovée, terrasse ensoleillée et vue sur les prés.</span><span class="lang-en">Charming converted dairy, sun-facing terrace and meadow views.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£1&nbsp;360</span><span class="cottage-price-eur">≈ €1&nbsp;564</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 2 nuits</span><span class="lang-en">pack · 2 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- The Stables -->
+            <div class="cottage-cell">
+              <div class="cottage-img-slot">
+                <div class="cottage-carousel" id="st-we">
+                  <div class="cottage-carousel-track" id="st-we-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-1.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-2.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-3.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-4.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-5.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-6.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-7.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-8.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-9.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-10.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-11.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-12.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-13.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-14.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-15.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-16.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-17.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-18.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-19.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-20.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-21.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-22.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-23.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-24.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-25.webp" alt="The Stables" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="stWeSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="stWeSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="st-we-counter">1 / 25</span>
+                  <div class="cottage-carousel-dots" id="st-we-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Stables</p>
+                  <p class="cottage-guests"><span class="lang-fr">2 personnes · 1 chien</span><span class="lang-en">2 guests · 1 dog</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Écuries rénovées, espace ouvert et vue dégagée sur la campagne anglaise.</span><span class="lang-en">Stylish barn conversion, open-plan living with countryside views.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£1&nbsp;390</span><span class="cottage-price-eur">≈ €1&nbsp;598</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 2 nuits</span><span class="lang-en">pack · 2 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- The Hayloft -->
+            <div class="cottage-cell">
+              <div class="cottage-img-slot" id="cottage-hayloft-img">
+                <div class="cottage-carousel" id="hl-we">
+                  <div class="cottage-carousel-track" id="hl-we-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-1.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-2.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-3.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-4.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-5.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-6.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-7.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-8.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-9.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-10.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-11.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-12.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-13.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-14.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-15.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-16.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-17.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-18.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-19.webp" alt="The Hayloft" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="hlWeSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="hlWeSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="hl-we-counter">1 / 19</span>
+                  <div class="cottage-carousel-dots" id="hl-we-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Hayloft</p>
+                  <p class="cottage-guests"><span class="lang-fr">4 personnes · 2 chiens</span><span class="lang-en">4 guests · 2 dogs</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Le plus grand cottage du domaine, 2 chambres, idéal pour 4 membres.</span><span class="lang-en">The largest cottage on the estate, 2 bedrooms, ideal for 4 members.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£2&nbsp;270</span><span class="cottage-price-eur">≈ €2&nbsp;610</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 2 nuits</span><span class="lang-en">pack · 2 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /pkg-cottages-grid -->
+        </div><!-- /pkg-flip-back -->
+
+      </div><!-- /pkg-flip-inner -->
+    </div><!-- /pkg-flip-wrapper -->
+
+    <!-- ── SUMMER HOLIDAYS (flip card) ── -->
+    <div class="pkg-flip-wrapper fade-in">
+      <div class="pkg-flip-inner" id="summerFlipInner">
+
+        <!-- FRONT FACE -->
+        <div class="pkg-flip-front reverse">
+          <div class="pkg-visual">
+            <img src="assets/images/pkg-ete.jpg" alt="Summer Holidays — Rowley Farm Holidays">
+            <div class="pkg-visual-overlay"></div>
+            <span class="pkg-badge"><span class="lang-fr">Phare de la saison</span><span class="lang-en">Flagship stay</span></span>
+          </div>
+          <div class="pkg-body">
+            <div>
+              <p class="pkg-meta">
+                <span class="lang-fr">Samedi → Samedi · 8 jours / 7 nuits</span>
+                <span class="lang-en">Saturday → Saturday · 8 days / 7 nights</span>
+              </p>
+              <h2 class="pkg-title">Summer Holidays</h2>
+              <p class="pkg-tagline">
+                <span class="lang-fr">Une semaine de partage et de découvertes</span>
+                <span class="lang-en">A week of sharing and discovery</span>
+              </p>
+              <p class="pkg-desc lang-fr">Une semaine complète en petit groupe — jusqu'à 10 membres — entre activités canines, repas d'exception et moments forts dans la campagne du Worcestershire. Le séjour qui crée les liens les plus durables entre membres du club.</p>
+              <p class="pkg-desc lang-en">A full week in a small group — up to 10 members — with canine activities, exceptional meals and unforgettable moments in the Worcestershire countryside. The stay that forges the strongest bonds between club members.</p>
+              <ul class="pkg-highlights">
+                <li><span class="lang-fr">Dîner d'accueil au Kings Arms</span><span class="lang-en">Welcome dinner at The Kings Arms</span></li>
+                <li><span class="lang-fr">Barbecue à Rowley Farm</span><span class="lang-en">Barbecue at Rowley Farm</span></li>
+                <li><span class="lang-fr">Dog Olympics (agilité, pistage, obéissance)</span><span class="lang-en">Dog Olympics (agility, tracking, obedience)</span></li>
+                <li><span class="lang-fr">Séance photo FloTography</span><span class="lang-en">Photo shoot with FloTography</span></li>
+                <li><span class="lang-fr">Déjeuner à l'Ego at Manor Farm</span><span class="lang-en">Lunch at Ego at Manor Farm</span></li>
+                <li><span class="lang-fr">Dîner chef privé + plat chien</span><span class="lang-en">Private chef dinner + dog dish</span></li>
+                <li><span class="lang-fr">Atelier bien-être canin</span><span class="lang-en">Canine wellbeing workshop</span></li>
+                <li><span class="lang-fr">Dîner de clôture au Holt Fleet</span><span class="lang-en">Closing dinner at The Holt Fleet</span></li>
+              </ul>
+            </div>
+            <div>
+              <div class="pkg-included">
+                <span class="pkg-included-label"><span class="lang-fr">Inclus dans le séjour</span><span class="lang-en">Included in the stay</span></span>
+                <span class="lang-fr">7 nuits en cottage privatif · panier de bienvenue · kit d'accueil chien · accompagnement du dresseur du club</span>
+                <span class="lang-en">7 nights in a private cottage · welcome basket · dog welcome kit · accompanied by the club's dog trainer</span>
+              </div>
+              <div class="pkg-footer">
+                <div>
+                  <span class="pkg-price-from"><span class="lang-fr">À partir de</span><span class="lang-en">From</span></span>
+                  <div class="pkg-price"><sup>€</sup>4&nbsp;286</div>
+                  <span class="pkg-price-note"><span class="lang-fr">par cottage · 2 personnes + 1 chien</span><span class="lang-en">per cottage · 2 people + 1 dog</span></span>
+                </div>
+                <div class="pkg-footer-btns">
+                  <button class="btn-details" onclick="document.getElementById('summerFlipInner').classList.add('is-flipped')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    <span class="lang-fr">Voir les cottages</span><span class="lang-en">More details about the offers</span>
+                  </button>
+                  <a href="inscription.html" class="btn btn-gold"><span class="lang-fr">Nous contacter</span><span class="lang-en">Get in touch</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK FACE — 4 cottages Summer -->
+        <div class="pkg-flip-back">
+          <div class="pkg-back-header">
+            <span class="pkg-back-title">
+              <span class="lang-fr">Summer Holidays — Choisissez votre cottage</span>
+              <span class="lang-en">Summer Holidays — Choose your cottage</span>
+            </span>
+            <button class="pkg-back-close" onclick="document.getElementById('summerFlipInner').classList.remove('is-flipped')">
+              ← <span class="lang-fr">Retour</span><span class="lang-en">Back</span>
+            </button>
+          </div>
+          <div class="pkg-cottages-grid">
+
+            <div class="cottage-cell">
+              <div class="cottage-img-slot">
+                <div class="cottage-carousel" id="hh-su">
+                  <div class="cottage-carousel-track" id="hh-su-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-1.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-2.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-3.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-4.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-5.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-6.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-7.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-8.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-9.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-10.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-11.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-12.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-13.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-14.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-15.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-16.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-17.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-18.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-19.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-20.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-21.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-22.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-23.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-24.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="hhSuSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="hhSuSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="hh-su-counter">1 / 24</span>
+                  <div class="cottage-carousel-dots" id="hh-su-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Hideaway Hut</p>
+                  <p class="cottage-guests"><span class="lang-fr">2 personnes · 1 chien</span><span class="lang-en">2 guests · 1 dog</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Refuge intime pour deux, baignoire nordique et jardin privatif clos.</span><span class="lang-en">Intimate hideaway for two, Nordic bath and private enclosed garden.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£3&nbsp;590</span><span class="cottage-price-eur">≈ €4&nbsp;286</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 7 nuits</span><span class="lang-en">pack · 7 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cottage-cell">
+              <div class="cottage-img-slot">
+                <div class="cottage-carousel" id="od-su">
+                  <div class="cottage-carousel-track" id="od-su-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-1.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-2.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-3.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-4.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-5.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-6.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-7.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-8.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-9.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-10.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-11.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-12.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-13.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-14.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-15.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-16.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-17.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-18.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-19.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-20.webp" alt="The Old Dairy" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="odSuSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="odSuSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="od-su-counter">1 / 20</span>
+                  <div class="cottage-carousel-dots" id="od-su-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Old Dairy</p>
+                  <p class="cottage-guests"><span class="lang-fr">2 personnes · 1 chien</span><span class="lang-en">2 guests · 1 dog</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Ancienne laiterie rénovée, terrasse ensoleillée et vue sur les prés.</span><span class="lang-en">Charming converted dairy, sun-facing terrace and meadow views.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£3&nbsp;610</span><span class="cottage-price-eur">≈ €4&nbsp;310</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 7 nuits</span><span class="lang-en">pack · 7 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cottage-cell">
+              <div class="cottage-img-slot">
+                <div class="cottage-carousel" id="st-su">
+                  <div class="cottage-carousel-track" id="st-su-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-1.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-2.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-3.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-4.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-5.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-6.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-7.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-8.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-9.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-10.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-11.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-12.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-13.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-14.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-15.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-16.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-17.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-18.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-19.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-20.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-21.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-22.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-23.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-24.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-25.webp" alt="The Stables" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="stSuSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="stSuSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="st-su-counter">1 / 25</span>
+                  <div class="cottage-carousel-dots" id="st-su-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Stables</p>
+                  <p class="cottage-guests"><span class="lang-fr">2 personnes · 1 chien</span><span class="lang-en">2 guests · 1 dog</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Écuries rénovées, espace ouvert et vue dégagée sur la campagne anglaise.</span><span class="lang-en">Stylish barn conversion, open-plan living with countryside views.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£3&nbsp;720</span><span class="cottage-price-eur">≈ €4&nbsp;442</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 7 nuits</span><span class="lang-en">pack · 7 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cottage-cell">
+              <div class="cottage-img-slot">
+                <div class="cottage-carousel" id="hl-su">
+                  <div class="cottage-carousel-track" id="hl-su-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-1.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-2.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-3.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-4.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-5.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-6.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-7.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-8.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-9.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-10.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-11.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-12.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-13.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-14.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-15.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-16.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-17.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-18.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-19.webp" alt="The Hayloft" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="hlSuSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="hlSuSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="hl-su-counter">1 / 19</span>
+                  <div class="cottage-carousel-dots" id="hl-su-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Hayloft</p>
+                  <p class="cottage-guests"><span class="lang-fr">4 personnes · 2 chiens</span><span class="lang-en">4 guests · 2 dogs</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Le plus grand cottage du domaine, 2 chambres, idéal pour 4 membres.</span><span class="lang-en">The largest cottage on the estate, 2 bedrooms, ideal for 4 members.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£5&nbsp;650</span><span class="cottage-price-eur">≈ €6&nbsp;746</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 7 nuits</span><span class="lang-en">pack · 7 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── WINTER ESCAPE (flip card) ── -->
+    <div class="pkg-flip-wrapper fade-in">
+      <div class="pkg-flip-inner" id="winterFlipInner">
+
+        <!-- FRONT FACE -->
+        <div class="pkg-flip-front">
+          <div class="pkg-visual">
+            <img src="assets/images/pkg-hiver.jpg" alt="Winter Escape — Rowley Farm Holidays">
+            <div class="pkg-visual-overlay"></div>
+            <span class="pkg-badge">Cocooning</span>
+          </div>
+          <div class="pkg-body">
+            <div>
+              <p class="pkg-meta">
+                <span class="lang-fr">5 jours / 4 nuits</span>
+                <span class="lang-en">5 days / 4 nights</span>
+              </p>
+              <h2 class="pkg-title">Winter Escape</h2>
+              <p class="pkg-tagline">
+                <span class="lang-fr">L'hiver anglais dans toute sa douceur</span>
+                <span class="lang-en">English winter at its most serene</span>
+              </p>
+              <p class="pkg-desc lang-fr">Une escapade cocooning au cœur de la campagne hivernale — feux de cheminée, pique-niques dans les prés givrés, visites de demeures historiques et dîners chaleureux dans les pubs de campagne. Le séjour parfait pour les amoureux de l'hiver.</p>
+              <p class="pkg-desc lang-en">A cocooning retreat in the heart of the winter countryside — log fires, picnics in frosted fields, visits to historic estates and warm dinners in country pubs. The perfect stay for winter lovers.</p>
+              <ul class="pkg-highlights">
+                <li><span class="lang-fr">Dîner d'accueil au Kings Arms</span><span class="lang-en">Welcome dinner at The Kings Arms</span></li>
+                <li><span class="lang-fr">3 pique-niques dans la campagne</span><span class="lang-en">3 countryside picnics</span></li>
+                <li><span class="lang-fr">Séance photo FloTography</span><span class="lang-en">Photo shoot with FloTography</span></li>
+                <li><span class="lang-fr">Dîner à l'Ego at Manor Farm</span><span class="lang-en">Dinner at Ego at Manor Farm</span></li>
+                <li><span class="lang-fr">Visite Witley Court / Hanbury Hall</span><span class="lang-en">Visit to Witley Court / Hanbury Hall</span></li>
+                <li><span class="lang-fr">Dîner chef privé + plat chien</span><span class="lang-en">Private chef dinner + dog dish</span></li>
+                <li><span class="lang-fr">Déjeuner au Holt Fleet</span><span class="lang-en">Lunch at The Holt Fleet</span></li>
+                <li><span class="lang-fr">Dîner au Hop Pole</span><span class="lang-en">Dinner at The Hop Pole</span></li>
+              </ul>
+            </div>
+            <div>
+              <div class="pkg-included">
+                <span class="pkg-included-label"><span class="lang-fr">Inclus dans le séjour</span><span class="lang-en">Included in the stay</span></span>
+                <span class="lang-fr">4 nuits en cottage privatif · panier de bienvenue · kit d'accueil chien (gamelles, friandises, serviettes, panier)</span>
+                <span class="lang-en">4 nights in a private cottage · welcome basket · dog welcome kit (bowls, treats, towels, dog bed)</span>
+              </div>
+              <div class="pkg-footer">
+                <div>
+                  <span class="pkg-price-from"><span class="lang-fr">À partir de</span><span class="lang-en">From</span></span>
+                  <div class="pkg-price"><sup>€</sup>3&nbsp;200</div>
+                  <span class="pkg-price-note"><span class="lang-fr">par cottage · 2 personnes + 1 chien</span><span class="lang-en">per cottage · 2 people + 1 dog</span></span>
+                </div>
+                <div class="pkg-footer-btns">
+                  <button class="btn-details" onclick="document.getElementById('winterFlipInner').classList.add('is-flipped')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    <span class="lang-fr">Voir les cottages</span><span class="lang-en">More details about the offers</span>
+                  </button>
+                  <a href="inscription.html" class="btn btn-gold"><span class="lang-fr">Nous contacter</span><span class="lang-en">Get in touch</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK FACE — 4 cottages Winter -->
+        <div class="pkg-flip-back">
+          <div class="pkg-back-header">
+            <span class="pkg-back-title">
+              <span class="lang-fr">Winter Escape — Choisissez votre cottage</span>
+              <span class="lang-en">Winter Escape — Choose your cottage</span>
+            </span>
+            <button class="pkg-back-close" onclick="document.getElementById('winterFlipInner').classList.remove('is-flipped')">
+              ← <span class="lang-fr">Retour</span><span class="lang-en">Back</span>
+            </button>
+          </div>
+          <div class="pkg-cottages-grid">
+
+            <div class="cottage-cell">
+              <div class="cottage-img-slot">
+                <div class="cottage-carousel" id="hh-wi">
+                  <div class="cottage-carousel-track" id="hh-wi-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-1.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-2.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-3.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-4.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-5.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-6.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-7.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-8.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-9.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-10.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-11.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-12.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-13.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-14.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-15.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-16.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-17.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-18.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-19.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-20.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-21.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-22.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-23.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hideaway-hut/hut-24.webp" alt="The Hideaway Hut" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="hhWiSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="hhWiSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="hh-wi-counter">1 / 24</span>
+                  <div class="cottage-carousel-dots" id="hh-wi-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Hideaway Hut</p>
+                  <p class="cottage-guests"><span class="lang-fr">2 personnes · 1 chien</span><span class="lang-en">2 guests · 1 dog</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Refuge intime pour deux, baignoire nordique et jardin privatif clos.</span><span class="lang-en">Intimate hideaway for two, Nordic bath and private enclosed garden.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£2&nbsp;680</span><span class="cottage-price-eur">≈ €3&nbsp;200</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 4 nuits</span><span class="lang-en">pack · 4 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cottage-cell">
+              <div class="cottage-img-slot">
+                <div class="cottage-carousel" id="od-wi">
+                  <div class="cottage-carousel-track" id="od-wi-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-1.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-2.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-3.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-4.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-5.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-6.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-7.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-8.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-9.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-10.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-11.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-12.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-13.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-14.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-15.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-16.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-17.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-18.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-19.webp" alt="The Old Dairy" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/old-dairy/old-dairy-20.webp" alt="The Old Dairy" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="odWiSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="odWiSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="od-wi-counter">1 / 20</span>
+                  <div class="cottage-carousel-dots" id="od-wi-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Old Dairy</p>
+                  <p class="cottage-guests"><span class="lang-fr">2 personnes · 1 chien</span><span class="lang-en">2 guests · 1 dog</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Ancienne laiterie rénovée, terrasse ensoleillée et vue sur les prés.</span><span class="lang-en">Charming converted dairy, sun-facing terrace and meadow views.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£2&nbsp;680</span><span class="cottage-price-eur">≈ €3&nbsp;200</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 4 nuits</span><span class="lang-en">pack · 4 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cottage-cell">
+              <div class="cottage-img-slot">
+                <div class="cottage-carousel" id="st-wi">
+                  <div class="cottage-carousel-track" id="st-wi-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-1.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-2.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-3.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-4.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-5.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-6.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-7.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-8.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-9.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-10.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-11.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-12.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-13.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-14.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-15.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-16.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-17.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-18.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-19.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-20.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-21.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-22.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-23.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-24.webp" alt="The Stables" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/stables/stables-25.webp" alt="The Stables" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="stWiSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="stWiSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="st-wi-counter">1 / 25</span>
+                  <div class="cottage-carousel-dots" id="st-wi-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Stables</p>
+                  <p class="cottage-guests"><span class="lang-fr">2 personnes · 1 chien</span><span class="lang-en">2 guests · 1 dog</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Écuries rénovées, espace ouvert et vue dégagée sur la campagne anglaise.</span><span class="lang-en">Stylish barn conversion, open-plan living with countryside views.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£2&nbsp;750</span><span class="cottage-price-eur">≈ €3&nbsp;284</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 4 nuits</span><span class="lang-en">pack · 4 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cottage-cell">
+              <div class="cottage-img-slot">
+                <div class="cottage-carousel" id="hl-wi">
+                  <div class="cottage-carousel-track" id="hl-wi-track">
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-1.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-2.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-3.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-4.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-5.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-6.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-7.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-8.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-9.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-10.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-11.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-12.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-13.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-14.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-15.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-16.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-17.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-18.webp" alt="The Hayloft" loading="lazy"></div>
+                    <div class="cottage-carousel-slide"><img src="assets/images/hayloft/hayloft-19.webp" alt="The Hayloft" loading="lazy"></div>
+                  </div>
+                  <button class="cottage-carousel-btn prev" onclick="hlWiSlide(-1)" aria-label="Précédent">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="cottage-carousel-btn next" onclick="hlWiSlide(1)" aria-label="Suivant">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <span class="cottage-carousel-counter" id="hl-wi-counter">1 / 19</span>
+                  <div class="cottage-carousel-dots" id="hl-wi-dots"></div>
+                </div>
+              </div>
+              <div class="cottage-info">
+                <div>
+                  <p class="cottage-name">The Hayloft</p>
+                  <p class="cottage-guests"><span class="lang-fr">4 personnes · 2 chiens</span><span class="lang-en">4 guests · 2 dogs</span></p>
+                  <p class="cottage-desc"><span class="lang-fr">Le plus grand cottage du domaine, 2 chambres, idéal pour 4 membres.</span><span class="lang-en">The largest cottage on the estate, 2 bedrooms, ideal for 4 members.</span></p>
+                </div>
+                <div class="cottage-price-row">
+                  <div><span class="cottage-price">£4&nbsp;480</span><span class="cottage-price-eur">≈ €5&nbsp;349</span></div>
+                  <span class="cottage-price-label"><span class="lang-fr">pack · 4 nuits</span><span class="lang-en">pack · 4 nights</span></span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Included in all stays ── -->
+    <div class="pkg-allincluded fade-in">
+      <span class="section-label"><span class="lang-fr">Inclus dans tous les séjours</span><span class="lang-en">Included in every stay</span></span>
+      <h3><span class="lang-fr">Ce que nous prenons en charge</span><span class="lang-en">What we take care of</span></h3>
+      <ul>
+        <li><span class="lang-fr">Cottage privatif à Rowley Farm Holidays</span><span class="lang-en">Private cottage at Rowley Farm Holidays</span></li>
+        <li><span class="lang-fr">Panier de bienvenue pour les membres</span><span class="lang-en">Welcome basket for members</span></li>
+        <li><span class="lang-fr">Kit d'accueil chien complet</span><span class="lang-en">Complete dog welcome kit</span></li>
+        <li><span class="lang-fr">Station de lavage pour chiens</span><span class="lang-en">Dog wash station</span></li>
+        <li><span class="lang-fr">Jardin clos privatif</span><span class="lang-en">Private enclosed garden</span></li>
+        <li><span class="lang-fr">Accès aux sentiers de Holt Heath</span><span class="lang-en">Access to Holt Heath trails</span></li>
+        <li><span class="lang-fr">Organisation des réservations restaurants</span><span class="lang-en">Restaurant reservation management</span></li>
+        <li><span class="lang-fr">Coordination chef privé et activités</span><span class="lang-en">Private chef and activity coordination</span></li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+  <section class="section-cta">
+    <div class="cta-bg" style="background-image:url('assets/images/56eb50519ab5afbbac376a5af117c000.jpg')"></div>
+    <div class="hero-overlay"></div>
+    <div class="cta-content">
+      <span class="section-label" style="text-align:center;display:block">
+        <span class="lang-fr">Réserver un séjour</span>
+        <span class="lang-en">Book a stay</span>
+      </span>
+      <h2>
+        <span class="lang-fr">Votre prochaine escapade commence ici</span>
+        <span class="lang-en">Your next retreat starts here</span>
+      </h2>
+      <p style="color:rgba(255,244,225,0.72);max-width:480px;margin:0 auto 32px;font-size:15px;text-align:center;">
+        <span class="lang-fr">Les dates et disponibilités sont confirmées sur demande. Les membres du club bénéficient d'un accès prioritaire.</span>
+        <span class="lang-en">Dates and availability confirmed on request. Club members enjoy priority access.</span>
+      </p>
+      <a href="inscription.html" class="btn btn-gold">
+        <span class="lang-fr">Nous écrire</span>
+        <span class="lang-en">Get in touch</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">Les Incroyables Dîners</span>
+        <p class="lang-fr">Le premier club parisien des DogLovers.<br>Dîners, ateliers et expériences mensuelles à Paris.</p>
+        <p class="lang-en">Paris's first DogLovers club.<br>Monthly dinners, workshops and experiences in Paris.</p>
+      </div>
+      <div class="footer-col">
+        <h5><span class="lang-fr">Navigation</span><span class="lang-en">Menu</span></h5>
+        <ul>
+          <li><a href="index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a></li>
+          <li><a href="programme.html">Programme 2026</a></li>
+          <li><a href="packages.html"><span class="lang-fr">Nos Séjours</span><span class="lang-en">Our Packages</span></a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/unflairdenfer" target="_blank" rel="noopener">Instagram @unflairdenfer</a></li>
+          <li><a href="mailto:contact@lesincroyablesdiners.com">contact@lesincroyablesdiners.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5><span class="lang-fr">Légal</span><span class="lang-en">Legal</span></h5>
+        <ul>
+          <li><a href="mentions-legales.html"><span class="lang-fr">Mentions légales</span><span class="lang-en">Legal Notice</span></a></li>
+          <li><a href="cgu.html"><span class="lang-fr">CGU</span><span class="lang-en">Terms</span></a></li>
+          <li><a href="confidentialite.html"><span class="lang-fr">Charte de confidentialité</span><span class="lang-en">Privacy Policy</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Les Incroyables Dîners des DogLovers — Paris</span>
+      <span>#unflairdenfer</span>
+    </div>
+  </footer>
+
+  <div class="demo-banner">Maquette de démonstration</div>
+  <script src="assets/main.js"></script>
+  <script>
+    function makeCarousel(id, total, slideFnName, flipInnerId) {
+      var idx = 0;
+      var maxDots = 7;
+      var track = document.getElementById(id + '-track');
+      var counter = document.getElementById(id + '-counter');
+      var dotsWrap = document.getElementById(id + '-dots');
+      var carousel = document.getElementById(id);
+      if (!track || !counter || !dotsWrap || !carousel) return;
+      var dots = [];
+
+      for (var i = 0; i < maxDots; i++) {
+        var d = document.createElement('button');
+        d.className = 'cottage-carousel-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('aria-label', 'Photo ' + (i + 1));
+        d.onclick = (function(n){ return function(){ goTo(n); }; })(i);
+        dotsWrap.appendChild(d);
+        dots.push(d);
+      }
+
+      function update() {
+        track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+        counter.textContent = (idx + 1) + ' / ' + total;
+        var dotIdx = Math.round((idx / (total - 1)) * (maxDots - 1));
+        dots.forEach(function(d, i) { d.classList.toggle('active', i === dotIdx); });
+      }
+
+      function goTo(n) {
+        idx = ((n % total) + total) % total;
+        update();
+      }
+
+      window[slideFnName] = function(dir) { goTo(idx + dir); };
+
+      var startX = 0;
+      carousel.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true});
+      carousel.addEventListener('touchend', function(e){
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) goTo(idx + (dx < 0 ? 1 : -1));
+      }, {passive:true});
+
+      document.addEventListener('keydown', function(e) {
+        var inner = document.getElementById(flipInnerId);
+        if (!inner || !inner.classList.contains('is-flipped')) return;
+        if (e.key === 'ArrowLeft') goTo(idx - 1);
+        if (e.key === 'ArrowRight') goTo(idx + 1);
+      });
+    }
+
+    makeCarousel('hl-we', 19, 'hlWeSlide', 'weekendFlipInner');
+    makeCarousel('hl-su', 19, 'hlSuSlide', 'summerFlipInner');
+    makeCarousel('hl-wi', 19, 'hlWiSlide', 'winterFlipInner');
+    makeCarousel('od-we', 20, 'odWeSlide', 'weekendFlipInner');
+    makeCarousel('od-su', 20, 'odSuSlide', 'summerFlipInner');
+    makeCarousel('od-wi', 20, 'odWiSlide', 'winterFlipInner');
+    makeCarousel('st-we', 25, 'stWeSlide', 'weekendFlipInner');
+    makeCarousel('st-su', 25, 'stSuSlide', 'summerFlipInner');
+    makeCarousel('st-wi', 25, 'stWiSlide', 'winterFlipInner');
+    makeCarousel('hh-we', 24, 'hhWeSlide', 'weekendFlipInner');
+    makeCarousel('hh-su', 24, 'hhSuSlide', 'summerFlipInner');
+    makeCarousel('hh-wi', 24, 'hhWiSlide', 'winterFlipInner');
+  </script>
+
+  <a href="https://www.instagram.com/unflairdenfer" target="_blank" rel="noopener" class="insta-sticker" aria-label="Suivez-nous sur Instagram @unflairdenfer">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4.5"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+    <span>@unflairdenfer</span>
+  </a>
+
+</body>
+</html>

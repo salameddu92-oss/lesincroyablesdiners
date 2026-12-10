@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Programme 2026–2027 — Les Incroyables Dîners</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ── Programme layout ── */
+    .section-programme { background: var(--beige); padding: 80px 48px 100px; }
+
+    .prog-month { margin-bottom: 80px; }
+
+    .prog-month-header {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 0;
+    }
+    .prog-year {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--dore);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .prog-month-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 600;
+      color: var(--marine);
+      margin: 0;
+    }
+
+    .prog-event {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 36px;
+      align-items: start;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .prog-event:last-child { border-bottom: none; }
+
+    .prog-day {
+      font-family: var(--font-serif);
+      font-size: 90px;
+      line-height: 0.9;
+      font-weight: 600;
+      color: var(--marine);
+      letter-spacing: -0.02em;
+    }
+
+    .prog-event-date {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ardoise);
+      margin-bottom: 12px;
+    }
+
+    .prog-event-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--marine);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .prog-event-details {
+      font-size: 14px;
+      color: var(--truffe);
+      line-height: 1.7;
+      opacity: 0.75;
+    }
+
+    .prog-event-details .prix {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--marine);
+      opacity: 1;
+    }
+
+    /* Highlight event (Noël) */
+    .prog-event.highlight .prog-day { color: var(--dore); }
+    .prog-event.highlight .prog-event-title { font-weight: 600; }
+
+    /* Booking note */
+    .prog-booking {
+      margin-top: 60px;
+      padding: 48px;
+      background: var(--marine);
+      border-radius: 2px;
+      text-align: center;
+    }
+    .prog-booking .section-label { color: var(--dore); display: block; margin-bottom: 12px; }
+    .prog-booking h3 { color: var(--beige); margin-bottom: 12px; }
+    .prog-booking p { color: rgba(255,244,225,0.72); max-width: 500px; margin: 0 auto 28px; font-size: 15px; }
+
+    @media (max-width: 768px) {
+      .section-programme { padding: 60px 24px; }
+      .prog-event { grid-template-columns: 72px 1fr; gap: 20px; padding: 24px 0; }
+      .prog-day { font-size: 60px; }
+    }
+    @media (max-width: 480px) {
+      .prog-day { font-size: 48px; }
+      .prog-month-title { font-size: 24px; }
+      .prog-event { grid-template-columns: 56px 1fr; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav scrolled" id="mainNav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Les Incroyables Dîners</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="equipe.html">L'Équipe</a></li>
+        <li><a href="programme.html" class="active">Programme</a></li>
+        <li><a href="packages.html"><span class="lang-fr">Nos Séjours</span><span class="lang-en">Our Packages</span></a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="inscription.html">Réserver</a></li>
+      </ul>
+      <div class="lang-switch">
+        <a href="#" data-lang="fr">FR</a>
+        <span>|</span>
+        <a href="#" data-lang="en">EN</a>
+      </div>
+      <div class="nav-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container-narrow" style="text-align:center">
+      <span class="section-label">Saison 2026–2027</span>
+      <h1>Programme</h1>
+      <p>Découvrez nos expériences à venir — dîners, ateliers, sorties et soirées pour DogLovers parisiens.</p>
+    </div>
+  </div>
+
+  <section class="section-programme">
+    <div class="container" style="max-width:860px">
+
+      <!-- SEPTEMBRE -->
+      <div class="prog-month fade-in">
+        <div class="prog-month-header">
+          <span class="prog-year">2026_2027</span>
+          <h2 class="prog-month-title">Programme Septembre</h2>
+        </div>
+
+        <div class="prog-event">
+          <div class="prog-day">10</div>
+          <div>
+            <p class="prog-event-date">Jeudi 10 septembre</p>
+            <p class="prog-event-title">Apéritif de rentrée — Rooftop Paris 17</p>
+            <p class="prog-event-details">Sans chien · Paris 17ème · <span class="prix">$</span></p>
+          </div>
+        </div>
+
+        <div class="prog-event">
+          <div class="prog-day">27</div>
+          <div>
+            <p class="prog-event-date">Dimanche 27 septembre</p>
+            <p class="prog-event-title">Atelier rappel au Bois de Boulogne</p>
+            <p class="prog-event-details">With DODS · Avec chiens · Gratuit pour les membres<br>Les enfants des membres sont les bienvenus</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- OCTOBRE -->
+      <div class="prog-month fade-in">
+        <div class="prog-month-header">
+          <span class="prog-year">2026_2027</span>
+          <h2 class="prog-month-title">Programme Octobre</h2>
+        </div>
+
+        <div class="prog-event">
+          <div class="prog-day">4</div>
+          <div>
+            <p class="prog-event-date">Dimanche 4 octobre</p>
+            <p class="prog-event-title">Doogy Brunch avec dog sitter — Paris Opéra</p>
+            <p class="prog-event-details">Avec chiens · Dog sitter présent · Quartier Opéra · <span class="prix">$$</span></p>
+          </div>
+        </div>
+
+        <div class="prog-event">
+          <div class="prog-day">22</div>
+          <div>
+            <p class="prog-event-date">Jeudi 22 octobre</p>
+            <p class="prog-event-title">Avant-première — <em>Heart of the Beast</em> avec Brad Pitt</p>
+            <p class="prog-event-details">Sortie du film le 23 octobre · Sans chien · Paris 17ème · <span class="prix">$</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOVEMBRE -->
+      <div class="prog-month fade-in">
+        <div class="prog-month-header">
+          <span class="prog-year">2026_2027</span>
+          <h2 class="prog-month-title">Programme Novembre</h2>
+        </div>
+
+        <div class="prog-event">
+          <div class="prog-day">6</div>
+          <div>
+            <p class="prog-event-date">Vendredi 6 novembre</p>
+            <p class="prog-event-title">Atelier — Conception de friandises naturelles pour chiens</p>
+            <p class="prog-event-details">Sans chien · Paris 17ème · 6 membres max · <span class="prix">Gratuit</span></p>
+          </div>
+        </div>
+
+        <div class="prog-event">
+          <div class="prog-day">7</div>
+          <div>
+            <p class="prog-event-date">Samedi 7 novembre</p>
+            <p class="prog-event-title">Atelier Chiots — Parc Monceau</p>
+            <p class="prog-event-details">Membres et chiots uniquement · Enfants des membres acceptés · <span class="prix">Gratuit</span></p>
+          </div>
+        </div>
+
+        <div class="prog-event">
+          <div class="prog-day">29</div>
+          <div>
+            <p class="prog-event-date">Dimanche 29 novembre</p>
+            <p class="prog-event-title">Brunch avec nos toutous — Région parisienne</p>
+            <p class="prog-event-details">Avec chiens · Dog sitter présent · <span class="prix">$$</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DÉCEMBRE -->
+      <div class="prog-month fade-in">
+        <div class="prog-month-header">
+          <span class="prog-year">2026_2027</span>
+          <h2 class="prog-month-title">Programme Décembre</h2>
+        </div>
+
+        <div class="prog-event">
+          <div class="prog-day">8</div>
+          <div>
+            <p class="prog-event-date">Mardi 8 décembre · 15h–16h</p>
+            <p class="prog-event-title">Ateliers jeux Paris 16</p>
+            <p class="prog-event-details">Avec chiens en laisse · Paris 16ème · Enfants des membres bienvenus · <span class="prix">Gratuit</span></p>
+          </div>
+        </div>
+
+        <div class="prog-event">
+          <div class="prog-day">8</div>
+          <div>
+            <p class="prog-event-date">Mardi 8 décembre · 16h30–18h</p>
+            <p class="prog-event-title">Shower / Douche party + goûter spécial chiens</p>
+            <p class="prog-event-details">Avec chiens · Paris 16ème · Serviette &amp; produits fournis · <span class="prix">$</span></p>
+          </div>
+        </div>
+
+        <div class="prog-event highlight">
+          <div class="prog-day">18</div>
+          <div>
+            <p class="prog-event-date">Vendredi 18 décembre</p>
+            <p class="prog-event-title">Dîner de Noël sur un bateau — Paris</p>
+            <p class="prog-event-details">Pawrents only · Soirée de Noël d'exception · <span class="prix">$$$</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Note réservation -->
+      <div class="prog-booking fade-in">
+        <span class="section-label">Réservations</span>
+        <h3>Comment réserver votre place ?</h3>
+        <p>Les inscriptions se font via notre newsletter mensuelle. Les membres reçoivent les détails et le lien d'inscription en avant-première.</p>
+        <a href="inscription.html" class="btn btn-gold">Devenir membre · 190 € / an</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-hashtag" style="padding:60px 48px">
+    <div class="container-narrow">
+      <h2>Nous accueillons aussi les amoureux de chiens sans chien actuellement</h2>
+      <p class="hashtag">#unflairdenfer</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">Les Incroyables Dîners</span>
+        <p>Le premier club parisien des DogLovers.<br>Dîners, ateliers et expériences mensuelles à Paris.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="equipe.html">L'Équipe</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="en.html">English</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/unflairdenfer" target="_blank" rel="noopener">Instagram @unflairdenfer</a></li>
+          <li><a href="mailto:contact@lesincroyablesdiners.com">contact@lesincroyablesdiners.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Légal</h5>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="cgu.html">CGU</a></li>
+          <li><a href="confidentialite.html">Charte de confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Les Incroyables Dîners des DogLovers — Paris</span>
+      <span>#unflairdenfer</span>
+    </div>
+  </footer>
+
+  <div class="demo-banner">Maquette de démonstration</div>
+  <script src="assets/main.js"></script>
+
+  <a href="https://www.instagram.com/unflairdenfer" target="_blank" rel="noopener" class="insta-sticker" aria-label="Suivez-nous sur Instagram @unflairdenfer">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4.5"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+    <span>@unflairdenfer</span>
+  </a>
+
+</body>
+</html>

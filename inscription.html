@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Rejoindre le Club — Les Incroyables Dîners</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ── Page inscription ── */
+    .inscription-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 48px 100px;
+    }
+
+    /* Bloc intro */
+    .inscription-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-bottom: 72px;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--border);
+    }
+    .inscription-intro h2 { margin-bottom: 20px; }
+    .inscription-intro p  { font-size: 15px; line-height: 1.8; color: var(--truffe); margin-bottom: 14px; }
+
+    /* Étapes résumées */
+    .inscription-steps { display: flex; flex-direction: column; gap: 28px; }
+    .inscription-step  { display: flex; gap: 20px; align-items: flex-start; }
+    .inscription-step-num {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--dore);
+      line-height: 1;
+      min-width: 36px;
+    }
+    .inscription-step-body h4 {
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      font-style: normal;
+      color: var(--marine);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .inscription-step-body p { font-size: 14px; color: var(--truffe); line-height: 1.6; margin: 0; }
+
+    /* Tarif badge */
+    .tarif-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      background: var(--marine);
+      color: var(--beige);
+      padding: 20px 32px;
+      border-radius: 2px;
+      margin-top: 24px;
+    }
+    .tarif-badge .montant {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 600;
+    }
+    .tarif-badge .periode { font-size: 14px; opacity: 0.7; }
+
+    /* Formulaire Google intégré */
+    .form-section {
+      background: var(--beige-alt);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .form-section-header {
+      padding: 40px 48px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-section-header h3 { margin-bottom: 8px; }
+    .form-section-header p  { font-size: 15px; color: var(--truffe); opacity: 0.75; margin: 0; }
+
+    .form-iframe-wrap {
+      background: white;
+    }
+    .form-iframe-wrap iframe {
+      display: block;
+      width: 100%;
+      border: none;
+      min-height: 1800px;
+    }
+
+    @media (max-width: 768px) {
+      .inscription-wrap { padding: 60px 24px 80px; }
+      .inscription-intro { grid-template-columns: 1fr; gap: 40px; margin-bottom: 48px; padding-bottom: 48px; }
+      .form-section-header { padding: 28px 24px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav scrolled" id="mainNav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Les Incroyables Dîners</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="equipe.html">L'Équipe</a></li>
+        <li><a href="programme.html">Programme</a></li>
+        <li><a href="packages.html"><span class="lang-fr">Nos Séjours</span><span class="lang-en">Our Packages</span></a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="inscription.html" class="active">Nous rejoindre</a></li>
+      </ul>
+      <div class="lang-switch">
+        <a href="#" data-lang="fr">FR</a>
+        <span>|</span>
+        <a href="#" data-lang="en">EN</a>
+      </div>
+      <div class="nav-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="page-hero">
+    <div class="container-narrow" style="text-align:center">
+      <span class="section-label">Saison 2026–2027</span>
+      <h1>Rejoindre le Club</h1>
+      <p>Candidature pour les événements des DogLovers — remplissez le formulaire ci-dessous et l'une de nos fondatrices vous recontactera.</p>
+    </div>
+  </div>
+
+  <div style="background:var(--beige)">
+    <div class="inscription-wrap">
+
+      <!-- Intro + étapes -->
+      <div class="inscription-intro">
+        <div>
+          <span class="section-label">Comment ça marche ?</span>
+          <h2>Votre nouvelle expérience est sur le point de débuter…</h2>
+          <p>Les Incroyables Dîners des DogLovers est un club privé parisien. L'adhésion se fait sur candidature afin de garantir une communauté bienveillante et conviviale.</p>
+          <p>Après réception de votre formulaire, l'une de nos fondatrices vous contactera pour organiser une rencontre — avec votre compagnon à quatre pattes, bien sûr.</p>
+          <div class="tarif-badge">
+            <span class="montant">190 €</span>
+            <span class="periode">/ an · frais de gestion</span>
+          </div>
+        </div>
+        <div class="inscription-steps">
+          <div class="inscription-step">
+            <span class="inscription-step-num">1</span>
+            <div class="inscription-step-body">
+              <h4>Candidature</h4>
+              <p>Remplissez le formulaire ci-dessous. Toutes les questions sont obligatoires — elles nous permettent de mieux vous connaître, vous et votre chien.</p>
+            </div>
+          </div>
+          <div class="inscription-step">
+            <span class="inscription-step-num">2</span>
+            <div class="inscription-step-body">
+              <h4>Rencontre</h4>
+              <p>Une rencontre est organisée avec l'une des fondatrices pour échanger sur vos motivations et faire connaissance avec votre compagnon.</p>
+            </div>
+          </div>
+          <div class="inscription-step">
+            <span class="inscription-step-num">3</span>
+            <div class="inscription-step-body">
+              <h4>Bienvenue !</h4>
+              <p>Vous recevez chaque mois notre newsletter avec les prochaines expériences. Et voilà, le tour est joué !</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire Google intégré -->
+      <div class="form-section">
+        <div class="form-section-header">
+          <span class="section-label">Formulaire de candidature</span>
+          <h3>Candidature pour les événements des DogLovers</h3>
+          <p>Saison 2026_2027 · Tous les champs sont obligatoires</p>
+        </div>
+        <div class="form-iframe-wrap">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSc7i-waOKrAwDn2SyITUsHdvpNG8ceXxZdTa4WI-Rv3Jvz5Yw/viewform?embedded=true"
+            title="Formulaire de candidature Les Incroyables Dîners"
+            loading="lazy"
+          >
+            Chargement du formulaire…
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Hashtag closer -->
+  <section class="section-hashtag" style="padding:60px 48px">
+    <div class="container-narrow">
+      <h2>Nous accueillons aussi les amoureux de chiens sans chien actuellement</h2>
+      <p class="hashtag">#unflairdenfer</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">Les Incroyables Dîners</span>
+        <p>Le premier club parisien des DogLovers.<br>Dîners, ateliers et expériences mensuelles à Paris.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="equipe.html">L'Équipe</a></li>
+          <li><a href="programme.html">Programme 2026</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/unflairdenfer" target="_blank" rel="noopener">Instagram @unflairdenfer</a></li>
+          <li><a href="mailto:contact@lesincroyablesdiners.com">contact@lesincroyablesdiners.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Légal</h5>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="cgu.html">CGU</a></li>
+          <li><a href="confidentialite.html">Charte de confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Les Incroyables Dîners des DogLovers — Paris</span>
+      <span>#unflairdenfer</span>
+    </div>
+  </footer>
+
+  <div class="demo-banner">Maquette de démonstration</div>
+  <script src="assets/main.js"></script>
+
+  <a href="https://www.instagram.com/unflairdenfer" target="_blank" rel="noopener" class="insta-sticker" aria-label="Suivez-nous sur Instagram @unflairdenfer">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4.5"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+    <span>@unflairdenfer</span>
+  </a>
+
+</body>
+</html>

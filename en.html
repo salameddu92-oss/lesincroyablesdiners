@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>The Incredible Dinners — Paris's First DogLovers Club</title>
+  <meta name="description" content="Paris's first DogLovers club. Monthly dinners, workshops and experiences for dog owners and dog enthusiasts.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="en.html" class="nav-logo">Les Incroyables Dîners</a>
+      <ul class="nav-links">
+        <li><a href="en.html" class="active">Home</a></li>
+        <li><a href="equipe.html">The Team</a></li>
+        <li><a href="programme.html">Programme</a></li>
+        <li><a href="packages.html">Our Packages</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="inscription.html">Join Us</a></li>
+      </ul>
+      <div class="lang-switch">
+        <a href="#" data-lang="fr">FR</a>
+        <span>|</span>
+        <a href="#" data-lang="en">EN</a>
+      </div>
+      <div class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero scroll-animation -->
+  <div class="sv-wrap" id="scrollHero" aria-label="Animated sequence — golden retriever at a luxury hotel">
+    <div class="sv-sticky">
+      <canvas class="sv-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="sv-overlay"></div>
+      <div class="sv-content" id="heroContent">
+        <span class="sv-label">Paris · 2026–2027</span>
+        <h1 class="sv-title">Paris's First<br>DogLovers Club</h1>
+        <div class="sv-actions">
+          <a href="inscription.html" class="btn btn-gold">Join the Club</a>
+          <a href="programme.html" class="btn btn-outline">View Programme</a>
+        </div>
+      </div>
+      <div class="sv-scroll-hint" id="scrollHint">
+        <div class="sv-scroll-line"></div>
+        <span>Discover</span>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+    .sv-wrap { height: 500vh; position: relative; }
+    .sv-sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
+    .sv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .sv-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to right, rgba(48,66,84,0.55) 0%, rgba(48,66,84,0.15) 60%, transparent 100%);
+    }
+    .sv-content {
+      position: absolute; bottom: 15%; left: 7%; z-index: 2; max-width: 600px;
+      opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .sv-content.visible { opacity: 1; transform: none; }
+    .sv-label {
+      display: block; font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--dore); margin-bottom: 16px;
+    }
+    .sv-title {
+      font-family: 'Cormorant Garamond', var(--font-serif); font-size: clamp(44px, 6vw, 86px);
+      font-weight: 400; font-style: italic; line-height: 1.08; color: var(--beige);
+      margin-bottom: 36px; text-shadow: 0 2px 24px rgba(43,32,27,0.35);
+    }
+    .sv-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .sv-scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,244,225,0.65); font-size: 11px; letter-spacing: 0.15em;
+      text-transform: uppercase; transition: opacity 0.4s;
+    }
+    .sv-scroll-hint.hidden { opacity: 0; pointer-events: none; }
+    .sv-scroll-line {
+      width: 1px; height: 40px; background: rgba(255,244,225,0.4);
+      animation: scrollLine 1.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sv-wrap { height: 100vh; }
+      .sv-content { opacity: 1; transform: none; }
+      .sv-scroll-hint { display: none; }
+    }
+    @media (max-width: 768px) {
+      .sv-content { bottom: 12%; left: 5%; right: 5%; max-width: 100%; }
+      .sv-title { font-size: clamp(36px, 9vw, 56px); }
+    }
+  </style>
+
+  <script>
+  (function () {
+    const TOTAL = 117;
+    const isMobile = window.innerWidth < 768;
+    const BASE = isMobile ? 'assets/hero/mobile/' : 'assets/hero/desktop/';
+    const EXT  = '.jpg';
+
+    function pad(n) { return String(n).padStart(4, '0'); }
+    function src(i) { return BASE + 'frame_' + pad(i + 1) + EXT; }
+
+    const canvas  = document.getElementById('heroCanvas');
+    const ctx     = canvas.getContext('2d');
+    const wrap    = document.getElementById('scrollHero');
+    const content = document.getElementById('heroContent');
+    const hint    = document.getElementById('scrollHint');
+
+    const images = new Array(TOTAL).fill(null);
+    let   loaded = 0;
+    let   curIdx = -1;
+    let   rafPending = false;
+
+    function resize() {
+      canvas.width  = canvas.offsetWidth  * devicePixelRatio;
+      canvas.height = canvas.offsetHeight * devicePixelRatio;
+      drawFrame(curIdx < 0 ? 0 : curIdx, true);
+    }
+
+    function drawFrame(idx, force) {
+      if (!force && idx === curIdx) return;
+      curIdx = idx;
+      const img = images[idx];
+      if (!img) return;
+      const cw = canvas.width, ch = canvas.height;
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const scale = Math.max(cw / iw, ch / ih);
+      const dw = iw * scale, dh = ih * scale;
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    }
+
+    function onScroll() {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(function () {
+        rafPending = false;
+        const rect     = wrap.getBoundingClientRect();
+        const wrapH    = wrap.offsetHeight;
+        const viewH    = window.innerHeight;
+        const scrolled = Math.max(0, -rect.top);
+        const maxScroll = wrapH - viewH;
+        const progress = Math.min(1, Math.max(0, scrolled / maxScroll));
+
+        const idx = Math.min(TOTAL - 1, Math.floor(progress * TOTAL));
+        drawFrame(idx, false);
+
+        if (progress > 0.7) { content.classList.add('visible'); }
+        else { content.classList.remove('visible'); }
+
+        if (progress > 0.02) { hint.classList.add('hidden'); }
+        else { hint.classList.remove('hidden'); }
+      });
+    }
+
+    function loadFrame(i) {
+      const img = new Image();
+      img.onload = function () {
+        images[i] = img;
+        loaded++;
+        if (i === 0) { resize(); }
+      };
+      img.src = src(i);
+    }
+
+    loadFrame(0);
+    let nextLoad = 1;
+    function preloadNext() {
+      if (nextLoad >= TOTAL) return;
+      loadFrame(nextLoad++);
+      requestIdleCallback ? requestIdleCallback(preloadNext) : setTimeout(preloadNext, 32);
+    }
+    preloadNext();
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      loadFrame(TOTAL - 1);
+      images[0] = null;
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', resize);
+    resize();
+  })();
+  </script>
+
+  <!-- Welcome / Why -->
+  <section class="section-why">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-quote fade-in">
+          « Cities are becoming more and more impersonal but our dogs are already a great way to connect — so we just want to continue these great bonds and initiate delicious friendships where we can share our love for our furry friends. »
+        </div>
+        <div class="why-text fade-in fade-in-delay-1">
+          <span class="section-label">Why this Club?</span>
+          <h2>Welcome to our DogLover's community</h2>
+          <p>We are already sharing a passion for our doggies — that is why we decided to create those great moments as perfect opportunities to exchange, laugh and have fun together.</p>
+          <p>Can be outdoor in a courtyard, on a boat, in a nice cosy restaurant or at the place of one of our members… The idea is to share great moments together.</p>
+          <p>Every month new experiences — some with our loulous and some for pawrents only.</p>
+          <br>
+          <a href="equipe.html" class="btn btn-outline-dark">Meet the Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cheers strip -->
+  <div style="background:var(--marine);padding:48px;text-align:center;">
+    <span class="section-label" style="justify-content:center;display:block;margin-bottom:12px;">Every month new experiences / happenings</span>
+    <h3 style="color:var(--beige);font-style:italic;font-weight:400">Cheers !!!</h3>
+  </div>
+
+  <!-- Experiences grid -->
+  <section class="section-experiences" style="padding-top:0;padding-left:0;padding-right:0;">
+    <div class="experiences-grid">
+      <div class="exp-cell fade-in">
+        <img src="assets/images/f7f95462937ba1d5beb9c8c3311889db.jpg" alt="DogLovers Dinner Paris" loading="lazy">
+        <div class="exp-cell-overlay">
+          <span class="exp-cell-label">Outings with your dog</span>
+        </div>
+      </div>
+      <div class="exp-cell fade-in fade-in-delay-1">
+        <img src="assets/images/ateliers-dressage.jpg" alt="Dog training workshops" loading="lazy">
+        <div class="exp-cell-overlay">
+          <span class="exp-cell-label">Workshops & dog training</span>
+        </div>
+      </div>
+      <div class="exp-cell fade-in fade-in-delay-2">
+        <img src="assets/images/soiree-networking.jpg" alt="DogLovers networking evenings" loading="lazy">
+        <div class="exp-cell-overlay">
+          <span class="exp-cell-label">Networking Evenings</span>
+        </div>
+      </div>
+      <div class="exp-cell fade-in fade-in-delay-3">
+        <img src="assets/images/56eb50519ab5afbbac376a5af117c000.jpg" alt="Parisian venues" loading="lazy">
+        <div class="exp-cell-overlay">
+          <span class="exp-cell-label">Exceptional Venues</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founders -->
+  <section class="section-founders">
+    <div class="container">
+      <span class="section-label">The founding team</span>
+      <h2>The Initiators</h2>
+      <div class="founders-grid">
+        <div class="founder-card fade-in">
+          <div class="founder-photo-wrap">
+            <img src="assets/images/kathy-omeny.jpg" alt="Kathy O'Meny">
+          </div>
+          <div class="founder-name">Kathy O'MENY</div>
+          <div class="founder-title">Web Entrepreneur</div>
+          <span class="founder-role">Co-Founder</span>
+        </div>
+        <div class="founder-card fade-in fade-in-delay-1">
+          <div class="founder-photo-wrap">
+            <img src="assets/images/brigitte-wolf.jpg" alt="Brigitte Wolf">
+          </div>
+          <div class="founder-name">Brigitte WOLF</div>
+          <div class="founder-title">Life Coach</div>
+          <span class="founder-role">Co-Founder</span>
+        </div>
+        <div class="founder-card fade-in fade-in-delay-2">
+          <div class="founder-photo-wrap">
+            <img src="assets/images/priscilla-malboeuf.jpg" alt="Priscilla Malboeuf">
+          </div>
+          <div class="founder-name">Priscilla.A. MALBOEUF</div>
+          <div class="founder-title">Lawyer - Retired</div>
+          <span class="founder-role">Ambassador</span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:48px;">
+        <a href="equipe.html" class="btn btn-outline">Meet the Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership -->
+  <section class="section-membership">
+    <div class="container">
+      <div class="membership-top">
+        <div class="fade-in">
+          <span class="section-label">How to become a paw member?</span>
+          <h2>Your next experience is about to begin…</h2>
+        </div>
+        <div class="fade-in fade-in-delay-1">
+          <span class="membership-price">€190 / year</span>
+          <p>A tuition fee of 190 euros will be asked to cover administrative costs. It will also give access to free events reserved to our members.</p>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step fade-in">
+          <span class="step-number">01</span>
+          <h4>Engage</h4>
+          <p>You and your furry baby will have to meet one of the founders to understand your motivations and discover your dog's personality.</p>
+        </div>
+        <div class="step fade-in fade-in-delay-1">
+          <span class="step-number">02</span>
+          <h4>Meet Us</h4>
+          <p>Every month, you will receive by email the next experiences scheduled at least 1 month in advance.</p>
+        </div>
+        <div class="step fade-in fade-in-delay-2">
+          <span class="step-number">03</span>
+          <h4>Enjoy</h4>
+          <p>And that's it! We can't wait to welcome you into our community of Parisian dog lovers.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:60px;">
+        <a href="inscription.html" class="btn btn-gold">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-cta">
+    <div class="cta-bg" style="background-image:url('assets/images/1d92fe8a366c273451c581fb7a59fa20.jpg')"></div>
+    <div class="hero-overlay"></div>
+    <div class="cta-content">
+      <span class="section-label" style="text-align:center;display:block">A unique experience</span>
+      <h2>Your next experience is about to begin…</h2>
+      <p>Join Paris's first DogLovers club.</p>
+      <a href="mailto:contact@lesincroyablesdiners.com" class="btn btn-gold">contact@lesincroyablesdiners.com</a>
+    </div>
+  </section>
+
+  <!-- Hashtag closer -->
+  <section class="section-hashtag">
+    <div class="container-narrow">
+      <h2>We also welcome dog lovers who don't have dogs actually</h2>
+      <p class="hashtag">#unflairdenfer</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">Les Incroyables Dîners</span>
+        <p>Paris's first DogLovers club.<br>Monthly dinners, workshops and experiences in Paris.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Pages</h5>
+        <ul>
+          <li><a href="equipe.html">The Team</a></li>
+          <li><a href="programme.html">Programme 2026</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="index.html">Français</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/unflairdenfer" target="_blank" rel="noopener">Instagram @unflairdenfer</a></li>
+          <li><a href="mailto:contact@lesincroyablesdiners.com">Contact@lesincroyablesdiners.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="cgu.html">Terms &amp; Conditions</a></li>
+          <li><a href="confidentialite.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Les Incroyables Dîners des DogLovers — Paris</span>
+      <span>#unflairdenfer</span>
+    </div>
+  </footer>
+
+  <div class="demo-banner">Maquette de démonstration</div>
+  <script src="assets/main.js"></script>
+
+  <!-- Instagram sticker fixe -->
+  <a href="https://www.instagram.com/unflairdenfer" target="_blank" rel="noopener" class="insta-sticker" aria-label="Suivez-nous sur Instagram @unflairdenfer">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4.5"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+    <span>@unflairdenfer</span>
+  </a>
+
+</body>
+</html>
